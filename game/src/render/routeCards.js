@@ -11,7 +11,11 @@ export function drawRouteCards(ctx, state, x, y) {
     const cy = y + i * 140;
     const w = 568;
     const h = 128;
-    ctx.fillStyle = i === state.selectedRoute ? 'rgba(242,232,213,0.97)' : 'rgba(242,232,213,0.88)';
+    const cardG = ctx.createLinearGradient(x, cy, x, cy + h);
+    const tint = ['234,244,214', '250,236,196', '250,222,206'][i];
+    cardG.addColorStop(0, 'rgba(' + tint + ',0.97)');
+    cardG.addColorStop(1, 'rgba(228,214,182,0.94)');
+    ctx.fillStyle = cardG;
     roundRect(ctx, x, cy, w, h, 12);
     ctx.fill();
     ctx.strokeStyle = colors[i];

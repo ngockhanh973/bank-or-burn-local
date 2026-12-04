@@ -131,7 +131,7 @@ function frame(now) {
   if (state.screen === 'play' || state.screen === 'shop') {
     drawOilGauge(ctx, state);
     drawSolDial(ctx, state, 24, 104);
-    drawChainLinks(ctx, state, 1060, 130);
+    drawChainLinks(ctx, state, 990, 130);
     drawAdviceBar(ctx, state);
     drawToasts(ctx, state);
     drawTitleCard(ctx, state);

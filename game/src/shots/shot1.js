@@ -18,6 +18,7 @@ export function stageShot1(state) {
   state.fogTierAtShip = 2;
   const giant = ringedSystem(state);
   setShipPose(state, giant.x, giant.y + 520, -0.5);
+  state.camera.y -= 80;
   state.ship.thrust = true;
   const glint = nearestUnfoundSite(state, state.ship.x, state.ship.y, 6000);
   if (glint) {

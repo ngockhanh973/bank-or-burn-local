@@ -10,14 +10,14 @@ export function nebulaClouds(seed) {
   if (CLOUDS) return CLOUDS;
   const rng = makeRng(seed ^ 0x9EB1);
   CLOUDS = [];
-  const cols = ['108,92,231', '46,139,133', '245,185,66', '232,87,46', '21,94,90'];
+  const cols = ['150,140,255', '110,220,205', '255,205,110', '255,140,90', '90,180,175'];
   for (let i = 0; i < 14; i += 1) {
     CLOUDS.push({
       x: rng.range(0, WORLD_W),
       y: rng.range(0, WORLD_H),
       r: rng.range(180, 420),
       col: cols[i % cols.length],
-      a: rng.range(0.10, 0.22),
+      a: rng.range(0.26, 0.44),
       drift: rng.range(2, 9),
     });
   }

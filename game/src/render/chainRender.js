@@ -9,7 +9,7 @@ export function drawChainTrail(ctx, state) {
   const sy = state.ship.y - state.camera.y;
   const links = Math.max(0, state.chain - 1);
   for (let i = 1; i <= links; i += 1) {
-    const back = 30 + i * 34;
+    const back = 132 + i * 34;
     const lx = sx - Math.cos(state.ship.angle) * back + Math.sin(state.time * 2 + i) * 3;
     const ly = sy - Math.sin(state.ship.angle) * back + Math.cos(state.time * 1.6 + i) * 3;
     ctx.strokeStyle = PALETTE.gold;
@@ -31,9 +31,9 @@ export function drawChainBadge(ctx, state) {
   const sy = state.ship.y - state.camera.y;
   const pulse = 1 + 0.06 * Math.sin(state.time * 3);
   ctx.save();
-  ctx.translate(sx, sy - 115);
+  ctx.translate(sx, sy - 180);
   ctx.scale(pulse, pulse);
-  ctx.fillStyle = 'rgba(20,20,20,0.66)';
+  ctx.fillStyle = 'rgba(52,96,100,0.8)';
   ctx.beginPath();
   ctx.arc(0, 0, 34, 0, Math.PI * 2);
   ctx.fill();

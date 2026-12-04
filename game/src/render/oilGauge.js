@@ -4,14 +4,18 @@
 import { PALETTE } from '../core/config.js';
 
 export function drawOilGauge(ctx, state) {
-  const x = 1236;
+  const x = 1198;
   const y = 120;
   const w = 22;
   const h = 300;
   const frac = state.oil / state.oilMax;
-  ctx.fillStyle = 'rgba(12,18,18,0.72)';
+  ctx.fillStyle = 'rgba(52,96,100,0.85)';
   roundRect(ctx, x - 6, y - 30, w + 12, h + 56, 8);
   ctx.fill();
+  ctx.strokeStyle = 'rgba(242,232,213,0.9)';
+  ctx.lineWidth = 2;
+  roundRect(ctx, x - 6, y - 30, w + 12, h + 56, 8);
+  ctx.stroke();
   ctx.fillStyle = 'rgba(242,232,213,0.2)';
   ctx.fillRect(x, y, w, h);
   const fillH = h * frac;

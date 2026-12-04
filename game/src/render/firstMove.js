@@ -11,7 +11,7 @@ export function drawFirstMove(ctx, state) {
   ctx.font = 'bold 24px Trebuchet MS, sans-serif';
   const w = ctx.measureText(TITLE.oneRule).width + 48;
   const x = (1280 - w) / 2;
-  ctx.fillStyle = 'rgba(12,18,18,0.72)';
+  ctx.fillStyle = 'rgba(52,96,100,0.85)';
   roundRect(ctx, x, 96, w, 54, 12);
   ctx.fill();
   ctx.fillStyle = PALETTE.gold;

@@ -13,9 +13,9 @@ export function drawChainLinks(ctx, state, x, y) {
     ctx.stroke();
   }
   ctx.fillStyle = PALETTE.cream;
-  ctx.font = 'bold 14px Trebuchet MS, sans-serif';
+  ctx.font = 'bold 15px Trebuchet MS, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('THE READ — CHAIN x' + state.chain + ' OF x8', x, y + 26);
+  ctx.fillText('THE READ — CHAIN x' + state.chain + '/8', x, y + 26);
 }
 
 export function chainLinksFilled(state) {

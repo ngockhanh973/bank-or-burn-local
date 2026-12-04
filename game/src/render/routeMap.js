@@ -5,7 +5,7 @@ import { PALETTE } from '../core/config.js';
 
 export function drawStarChart(ctx, state, rect) {
   const { x, y, w, h } = rect;
-  ctx.fillStyle = 'rgba(12,20,20,0.55)';
+  ctx.fillStyle = 'rgba(96,140,150,0.5)';
   ctx.fillRect(x, y, w, h);
   ctx.strokeStyle = PALETTE.goldDeep;
   ctx.lineWidth = 2;
@@ -48,13 +48,31 @@ export function drawStarChart(ctx, state, rect) {
   const shipY = sy(state.ship.y);
   ctx.fillStyle = '#FFF6DC';
   ctx.beginPath();
-  ctx.arc(shipX, shipY, 7, 0, Math.PI * 2);
+  ctx.arc(shipX, shipY, 13, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = PALETTE.gold;
+  ctx.beginPath();
+  ctx.moveTo(shipX + 16, shipY);
+  ctx.lineTo(shipX - 10, shipY - 10);
+  ctx.lineTo(shipX - 5, shipY);
+  ctx.lineTo(shipX - 10, shipY + 10);
+  ctx.closePath();
   ctx.fill();
   ctx.strokeStyle = PALETTE.gold;
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.arc(shipX, shipY, 11, 0, Math.PI * 2);
+  ctx.arc(shipX, shipY, 19, 0, Math.PI * 2);
   ctx.stroke();
+  ctx.fillStyle = PALETTE.gold;
+  ctx.font = 'bold 14px Trebuchet MS, sans-serif';
+  if (shipX > rect.x + rect.w - 190) {
+    ctx.textAlign = 'right';
+    ctx.fillText('PALE LANTERN — YOU', shipX - 24, shipY + 5);
+  } else {
+    ctx.textAlign = 'left';
+    ctx.fillText('PALE LANTERN — YOU', shipX + 24, shipY + 5);
+  }
+  ctx.textAlign = 'left';
   dotBoxes.push({ x0: shipX - 13, y0: shipY - 13, x1: shipX + 13, y1: shipY + 13 });
   drawRouteLines(ctx, state, sx, sy, rect, labelBoxes);
   for (const job of labelJobs) {
@@ -149,7 +167,7 @@ function drawRouteLines(ctx, state, sx, sy, rect, labelBoxes) {
   const dw = ctx.measureText(destLabel).width + 16;
   let dx0 = Math.min(Math.max(x2 - dw / 2, rect.x + 4), rect.x + rect.w - dw - 4);
   const dy0 = Math.max(y2 - 40, rect.y + 4);
-  ctx.fillStyle = 'rgba(12,20,20,0.85)';
+  ctx.fillStyle = 'rgba(52,96,100,0.9)';
   ctx.fillRect(dx0, dy0, dw, 22);
   ctx.strokeStyle = PALETTE.gold;
   ctx.lineWidth = 1.5;

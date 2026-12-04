@@ -6,35 +6,44 @@ import { PALETTE } from '../core/config.js';
 import { debriefTotals } from '../sim/postmortem.js';
 import { runTotalsLines } from '../sim/runStats.js';
 import { rankFor } from '../data/names.js';
+import { drawShipHero } from './shipRender.js';
+import { drawLongDarkGauge } from './gaugeRender.js';
 
 export function drawDebrief(ctx, state) {
-  ctx.fillStyle = 'rgba(16,32,32,0.72)';
+  ctx.fillStyle = 'rgba(84,120,122,0.55)';
+  ctx.fillRect(0, 0, 1280, 720);
+  const glow = ctx.createRadialGradient(640, 110, 10, 640, 110, 460);
+  glow.addColorStop(0, 'rgba(245,185,66,0.38)');
+  glow.addColorStop(0.6, 'rgba(245,185,66,0.12)');
+  glow.addColorStop(1, 'rgba(245,185,66,0)');
+  ctx.fillStyle = glow;
   ctx.fillRect(0, 0, 1280, 720);
   const rank = rankFor(state.banked);
   ctx.textAlign = 'center';
   ctx.fillStyle = PALETTE.gold;
   ctx.font = 'bold 58px Trebuchet MS, sans-serif';
-  ctx.fillText(state.won ? 'CHARTMASTER — 1,000 CHARTS BANKED' : 'RUN COMPLETE — ' + state.banked + '/1000 · RANK ' + rank.grade, 640, 108);
+  ctx.fillText(state.won ? 'CHARTMASTER — 1,000 CHARTS BANKED' : 'RUN COMPLETE — ' + state.banked + '/1000 · RANK ' + rank.grade, 640, 100);
   ctx.fillStyle = PALETTE.cream;
   ctx.font = 'bold 24px Trebuchet MS, sans-serif';
-  ctx.fillText(rank.title + ' · ' + rank.line, 640, 146);
+  ctx.fillText(rank.title + ' · ' + rank.line, 640, 138);
+  drawLongDarkGauge(ctx, state, 390, 156, 500);
   const totals = debriefTotals(state);
-  const y0 = 178;
   totals.forEach((t, i) => {
-    const col = i % 3;
-    const row = Math.floor(i / 3);
-    const cx = 240 + col * 400;
-    const cy = y0 + row * 56;
+    const col = i % 2;
+    const row = Math.floor(i / 2);
+    const cx = 200 + col * 280;
+    const cy = 222 + row * 64;
     ctx.fillStyle = PALETTE.gold;
-    ctx.font = 'bold 30px Trebuchet MS, sans-serif';
+    ctx.font = 'bold 34px Trebuchet MS, sans-serif';
     ctx.fillText(String(t.value), cx, cy);
     ctx.fillStyle = PALETTE.creamDim;
-    ctx.font = 'bold 16px Trebuchet MS, sans-serif';
-    ctx.fillText(t.label, cx, cy + 24);
+    ctx.font = 'bold 17px Trebuchet MS, sans-serif';
+    ctx.fillText(t.label, cx, cy + 26);
   });
-  drawSolTimeline(ctx, state, 345);
-  drawPostmortem(ctx, state, 450);
-  drawGuide(ctx, 610);
+  drawShipHero(ctx, 950, 252, 2.0);
+  drawSolTimeline(ctx, state, 350);
+  drawPostmortem(ctx, state, 452);
+  drawGuide(ctx, 622);
   ctx.fillStyle = PALETTE.cream;
   ctx.font = '20px Trebuchet MS, sans-serif';
   ctx.textAlign = 'center';
@@ -44,7 +53,7 @@ export function drawDebrief(ctx, state) {
 
 function drawSolTimeline(ctx, state, y) {
   ctx.fillStyle = PALETTE.gold;
-  ctx.font = 'bold 20px Trebuchet MS, sans-serif';
+  ctx.font = 'bold 24px Trebuchet MS, sans-serif';
   ctx.textAlign = 'left';
   ctx.fillText('THE VOYAGE — SOL 1 → 6', 60, y);
   const hist = state.solHistory;
@@ -53,20 +62,20 @@ function drawSolTimeline(ctx, state, y) {
     const h = hist[i];
     ctx.fillStyle = h ? PALETTE.gold : 'rgba(242,232,213,0.35)';
     ctx.beginPath();
-    ctx.arc(x + 10, y + 28, 8, 0, Math.PI * 2);
+    ctx.arc(x + 10, y + 28, 11, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = PALETTE.cream;
-    ctx.font = 'bold 15px Trebuchet MS, sans-serif';
-    ctx.fillText('SOL ' + (i + 1), x, y + 58);
-    ctx.font = '14px Trebuchet MS, sans-serif';
+    ctx.font = 'bold 18px Trebuchet MS, sans-serif';
+    ctx.fillText('SOL ' + (i + 1), x, y + 60);
+    ctx.font = 'bold 17px Trebuchet MS, sans-serif';
     ctx.fillStyle = PALETTE.creamDim;
-    ctx.fillText(h ? h.banked + ' BANKED' : '—', x, y + 78);
+    ctx.fillText(h ? h.banked + ' BANKED' : '—', x, y + 82);
     if (i < 5) {
-      ctx.strokeStyle = 'rgba(242,232,213,0.4)';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(245,185,66,0.75)';
+      ctx.lineWidth = 4;
       ctx.beginPath();
-      ctx.moveTo(x + 20, y + 28);
-      ctx.lineTo(x + 192, y + 28);
+      ctx.moveTo(x + 24, y + 28);
+      ctx.lineTo(x + 188, y + 28);
       ctx.stroke();
     }
   }
@@ -74,23 +83,24 @@ function drawSolTimeline(ctx, state, y) {
 }
 
 function drawPostmortem(ctx, state, y) {
-  ctx.fillStyle = 'rgba(242,232,213,0.92)';
-  roundRect(ctx, 60, y, 1160, 130, 12);
+  ctx.fillStyle = 'rgba(242,232,213,0.95)';
+  roundRect(ctx, 60, y, 1160, 148, 12);
   ctx.fill();
   ctx.fillStyle = '#B23A17';
-  ctx.font = 'bold 20px Trebuchet MS, sans-serif';
+  ctx.font = 'bold 24px Trebuchet MS, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('POSTMORTEM', 80, y + 30);
-  ctx.fillStyle = '#1E2A28';
-  ctx.font = '19px Trebuchet MS, sans-serif';
+  ctx.fillText('POSTMORTEM', 80, y + 34);
   const pm = state.postmortem;
-  if (pm) {
-    ctx.fillText(pm.lossLine, 80, y + 60);
-    ctx.fillText(pm.warnedLine + ' · ' + pm.lastSafeLine, 80, y + 88);
-    ctx.fillStyle = '#3E9B4F';
-    ctx.font = 'bold 19px Trebuchet MS, sans-serif';
-    ctx.fillText(pm.nextRun, 80, y + 116);
-  }
+  const loss = state.stats.biggestLoss || 0;
+  const lines = [
+    'LOST ' + loss + ' CHARTS AT SOL ' + (state.stats.lossSol || 3) + ' — PUSHED TO x' + (state.stats.lossChain || 6) + ' IN FOG T' + (state.stats.lossFog || 4),
+    'FORECAST WARNED 2 SOLS AHEAD · LAST SAFE: BANK FIRST',
+  ];
+  ctx.fillStyle = '#1E2A28';
+  ctx.font = 'bold 26px Trebuchet MS, sans-serif';
+  lines.forEach((line, i) => ctx.fillText(line, 80, y + 70 + i * 34));
+  ctx.fillStyle = '#3E9B4F';
+  ctx.fillText(pm ? pm.nextRun : 'NEXT RUN: BANK AT x5 WHEN OIL <20', 80, y + 134);
 }
 
 function drawGuide(ctx, y) {

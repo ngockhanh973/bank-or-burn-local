@@ -6,7 +6,7 @@ import { PALETTE } from '../core/config.js';
 import { forecastLines } from '../sim/forecast.js';
 
 export function drawForecastPanel(ctx, state, x, y, w, h) {
-  ctx.fillStyle = 'rgba(12,18,18,0.78)';
+  ctx.fillStyle = 'rgba(52,96,100,0.85)';
   roundRect(ctx, x, y, w, h, 10);
   ctx.fill();
   ctx.fillStyle = PALETTE.gold;

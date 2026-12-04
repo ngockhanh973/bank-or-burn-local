@@ -28,7 +28,7 @@ export function resetFogCache() {
 }
 
 export function fogVeilAlpha(state) {
-  return 0.05 + (state.fogTierAtShip - 1) * 0.045;
+  return 0.02 + (state.fogTierAtShip - 1) * 0.02;
 }
 
 export function drawFogVeil(ctx, state) {

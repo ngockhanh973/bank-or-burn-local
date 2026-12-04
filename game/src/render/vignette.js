@@ -5,7 +5,7 @@
 export function drawVignette(ctx) {
   const g = ctx.createRadialGradient(640, 360, 300, 640, 360, 780);
   g.addColorStop(0, 'rgba(0,0,0,0)');
-  g.addColorStop(1, 'rgba(6,14,14,0.20)');
+  g.addColorStop(1, 'rgba(6,14,14,0.07)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 1280, 720);
 }

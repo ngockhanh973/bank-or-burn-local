@@ -20,7 +20,7 @@ export function drawGasGiantLimb(ctx, cx, cy, r, time) {
   const shade = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
   shade.addColorStop(0, 'rgba(245,185,66,0.35)');
   shade.addColorStop(0.45, 'rgba(0,0,0,0)');
-  shade.addColorStop(1, 'rgba(10,20,30,0.55)');
+  shade.addColorStop(1, 'rgba(10,20,30,0.32)');
   ctx.fillStyle = shade;
   ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
   ctx.restore();

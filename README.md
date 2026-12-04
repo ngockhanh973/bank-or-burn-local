@@ -94,5 +94,11 @@ main.ts                    make.fun entrypoint (copies game/ + screenshots/,
 screenshots/               the four submitted shots (JPEG, each <= 256 KiB)
 ```
 
-123 game files, 6,433 lines, all hand-written in this session from
+123 game files, 6,681 lines, all hand-written in recorded sessions from
 the approved design (`best-space-exploration-game-20261204-1200-design-v2.md`).
+v2 (this commit): brightened art (shotCheck ALL PASS: mean 143–161, flat ≤10.4%,
+deep shadow ~0%), hero ship enlarged to ~15% of frame with the oil gauge and
+THE READ counter moved clear of the right edge, fog wall rebuilt as a coral-edged
+wall with real screen area, debrief rebuilt as a visual (hero ship + 4 totals +
+SOL 1→6 voyage) with the LONG DARK clock, and SOL 3 banked fixed to 225 in every
+shot (was 480 in shot 4's timeline).

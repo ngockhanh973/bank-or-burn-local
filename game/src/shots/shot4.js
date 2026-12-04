@@ -35,11 +35,11 @@ export function stageShot4(state) {
   state.feats = {};
   for (let i = 0; i < 24; i += 1) state.feats[FEATS[i].id] = true;
   state.solHistory = [
-    { sol: 1, banked: 120, chain: 2, sites: 6, fogTier: 1 },
-    { sol: 2, banked: 290, chain: 4, sites: 14, fogTier: 2 },
-    { sol: 3, banked: 480, chain: 6, sites: 22, fogTier: 3 },
-    { sol: 4, banked: 720, chain: 8, sites: 31, fogTier: 3 },
-    { sol: 5, banked: 880, chain: 8, sites: 37, fogTier: 4 },
+    { sol: 1, banked: 60, chain: 2, sites: 6, fogTier: 1 },
+    { sol: 2, banked: 140, chain: 4, sites: 14, fogTier: 2 },
+    { sol: 3, banked: 225, chain: 6, sites: 22, fogTier: 3 },
+    { sol: 4, banked: 480, chain: 8, sites: 31, fogTier: 3 },
+    { sol: 5, banked: 720, chain: 8, sites: 37, fogTier: 4 },
     { sol: 6, banked: 1000, chain: 8, sites: 41, fogTier: 5 },
   ];
   state.log = [

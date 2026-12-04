@@ -11,7 +11,10 @@ export function drawHud(ctx, state) {
 }
 
 export function drawTopBar(ctx, state) {
-  ctx.fillStyle = 'rgba(18,30,30,0.68)';
+  const tg = ctx.createLinearGradient(0, 0, 0, 92);
+  tg.addColorStop(0, 'rgba(100,148,164,0.88)');
+  tg.addColorStop(1, 'rgba(66,110,134,0.88)');
+  ctx.fillStyle = tg;
   ctx.fillRect(0, 0, 1280, 92);
   ctx.fillStyle = PALETTE.gold;
   ctx.font = 'bold 30px Trebuchet MS, sans-serif';
@@ -35,7 +38,10 @@ export function drawTopBar(ctx, state) {
 }
 
 export function drawBottomPanels(ctx, state) {
-  ctx.fillStyle = 'rgba(18,30,30,0.62)';
+  const bg = ctx.createLinearGradient(0, 602, 0, 720);
+  bg.addColorStop(0, 'rgba(104,152,136,0.84)');
+  bg.addColorStop(1, 'rgba(70,116,104,0.84)');
+  ctx.fillStyle = bg;
   ctx.fillRect(0, 602, 1280, 118);
   ctx.fillStyle = PALETTE.gold;
   ctx.font = 'bold 26px Trebuchet MS, sans-serif';

@@ -14,7 +14,10 @@ export function drawBannerBox(ctx, text, y, color) {
   ctx.font = 'bold 56px Trebuchet MS, sans-serif';
   const w = ctx.measureText(text).width + 56;
   const x = (1280 - w) / 2;
-  ctx.fillStyle = 'rgba(12,18,18,0.78)';
+  const bg = ctx.createLinearGradient(x, y, x, y + 78);
+  bg.addColorStop(0, 'rgba(108,144,132,0.9)');
+  bg.addColorStop(1, 'rgba(58,98,90,0.9)');
+  ctx.fillStyle = bg;
   roundRect(ctx, x, y, w, 78, 12);
   ctx.fill();
   ctx.strokeStyle = color;

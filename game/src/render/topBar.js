@@ -6,7 +6,10 @@ import { PALETTE } from '../core/config.js';
 import { longDarkLabel, solLabel } from '../core/clock.js';
 
 export function drawTopBarLarge(ctx, state) {
-  ctx.fillStyle = 'rgba(12,18,18,0.78)';
+  const tg = ctx.createLinearGradient(0, 0, 0, 96);
+  tg.addColorStop(0, 'rgba(100,148,164,0.9)');
+  tg.addColorStop(1, 'rgba(66,110,134,0.9)');
+  ctx.fillStyle = tg;
   ctx.fillRect(0, 0, 1280, 96);
   ctx.fillStyle = PALETTE.gold;
   ctx.font = 'bold 32px Trebuchet MS, sans-serif';
@@ -22,7 +25,10 @@ export function drawTopBarLarge(ctx, state) {
 }
 
 export function drawTopBarCompact(ctx, state, title) {
-  ctx.fillStyle = 'rgba(12,18,18,0.78)';
+  const tg = ctx.createLinearGradient(0, 0, 0, 96);
+  tg.addColorStop(0, 'rgba(100,148,164,0.9)');
+  tg.addColorStop(1, 'rgba(66,110,134,0.9)');
+  ctx.fillStyle = tg;
   ctx.fillRect(0, 0, 1280, 96);
   ctx.fillStyle = PALETTE.gold;
   ctx.font = 'bold 32px Trebuchet MS, sans-serif';

@@ -5,7 +5,7 @@
 import { PALETTE } from '../core/config.js';
 
 export function lanternGlowRadius(state) {
-  return 150 + state.refits.scanner * 30;
+  return 220 + state.refits.scanner * 30;
 }
 
 export function lanternFlicker(state) {

@@ -3,9 +3,9 @@
     "shot": 1,
     "metrics": {
       "shot": 1,
-      "meanBrightness": 66.5,
-      "deepShadowPct": 23.17,
-      "topColorPct": 12,
+      "meanBrightness": 143.4,
+      "deepShadowPct": 0,
+      "topColorPct": 5.1,
       "banked": 225,
       "chain": 6,
       "holdWorth": 258,
@@ -15,20 +15,20 @@
     },
     "headlinePxAt300": 13.1,
     "checks": {
-      "meanBrightness": false,
-      "deepShadow": false,
+      "meanBrightness": true,
+      "deepShadow": true,
       "flatColour": true,
       "headline": true
     },
-    "pass": false
+    "pass": true
   },
   {
     "shot": 2,
     "metrics": {
       "shot": 2,
-      "meanBrightness": 91,
-      "deepShadowPct": 20.51,
-      "topColorPct": 19.75,
+      "meanBrightness": 161.3,
+      "deepShadowPct": 0.04,
+      "topColorPct": 10.38,
       "banked": 225,
       "chain": 6,
       "holdWorth": 258,
@@ -38,20 +38,20 @@
     },
     "headlinePxAt300": 13.1,
     "checks": {
-      "meanBrightness": false,
-      "deepShadow": false,
-      "flatColour": false,
+      "meanBrightness": true,
+      "deepShadow": true,
+      "flatColour": true,
       "headline": true
     },
-    "pass": false
+    "pass": true
   },
   {
     "shot": 3,
     "metrics": {
       "shot": 3,
-      "meanBrightness": 95.5,
-      "deepShadowPct": 7.16,
-      "topColorPct": 18.96,
+      "meanBrightness": 151.1,
+      "deepShadowPct": 0,
+      "topColorPct": 5.81,
       "banked": 225,
       "chain": 1,
       "holdWorth": 0,
@@ -61,20 +61,20 @@
     },
     "headlinePxAt300": 13.1,
     "checks": {
-      "meanBrightness": false,
+      "meanBrightness": true,
       "deepShadow": true,
-      "flatColour": false,
+      "flatColour": true,
       "headline": true
     },
-    "pass": false
+    "pass": true
   },
   {
     "shot": 4,
     "metrics": {
       "shot": 4,
-      "meanBrightness": 76.6,
-      "deepShadowPct": 33.98,
-      "topColorPct": 32.75,
+      "meanBrightness": 157.5,
+      "deepShadowPct": 0.03,
+      "topColorPct": 9.75,
       "banked": 1000,
       "chain": 1,
       "holdWorth": 0,
@@ -84,11 +84,11 @@
     },
     "headlinePxAt300": 13.6,
     "checks": {
-      "meanBrightness": false,
-      "deepShadow": false,
-      "flatColour": false,
+      "meanBrightness": true,
+      "deepShadow": true,
+      "flatColour": true,
       "headline": true
     },
-    "pass": false
+    "pass": true
   }
 ]

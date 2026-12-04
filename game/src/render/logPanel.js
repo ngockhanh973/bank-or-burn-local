@@ -10,7 +10,7 @@ export function drawLogPanel(ctx, state) {
   const y = 440;
   const w = 470;
   const h = 26 + lines.length * 26;
-  ctx.fillStyle = 'rgba(12,18,18,0.66)';
+  ctx.fillStyle = 'rgba(52,96,100,0.8)';
   roundRect(ctx, x, y, w, h, 10);
   ctx.fill();
   ctx.fillStyle = PALETTE.gold;

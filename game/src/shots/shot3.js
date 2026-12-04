@@ -21,6 +21,7 @@ export function stageShot3(state) {
   state.ship.vy = 0;
   const home = state.beacons[0];
   setShipPose(state, home.x + 420, home.y - 120, 0.8);
+  state.camera.x -= 510;
   const ctx = {
     what: 'JUMPED 3 SYSTEMS ON 12 OIL — RAN DRY IN FOG TIER 4',
     chain: state.chain,

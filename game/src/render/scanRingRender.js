@@ -43,7 +43,7 @@ export function drawScanBearing(ctx, state) {
   ctx.textAlign = 'left';
   const label = 'NEXT GLINT ' + Math.round(bearing.dist) + 'u';
   const lw = ctx.measureText(label).width + 14;
-  ctx.fillStyle = 'rgba(12,18,18,0.72)';
+  ctx.fillStyle = 'rgba(52,96,100,0.85)';
   ctx.fillRect(tx + 10, ty - 28, lw, 20);
   ctx.fillStyle = PALETTE.green;
   ctx.fillText(label, tx + 17, ty - 13);

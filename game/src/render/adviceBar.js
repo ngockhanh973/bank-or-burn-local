@@ -11,7 +11,7 @@ export function drawAdviceBar(ctx, state) {
   const w = ctx.measureText(text).width + 32;
   const x = (1280 - w) / 2;
   const y = 556;
-  ctx.fillStyle = 'rgba(12,18,18,0.72)';
+  ctx.fillStyle = 'rgba(52,96,100,0.85)';
   roundRect(ctx, x, y, w, 36, 9);
   ctx.fill();
   ctx.fillStyle = isFirstMove ? PALETTE.green : PALETTE.goldPale;

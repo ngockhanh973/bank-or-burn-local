@@ -51,10 +51,11 @@ export function drawBeacon(ctx, state, beacon) {
   ctx.font = 'bold 16px Trebuchet MS, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillStyle = beaconStatusColor(state, beacon);
-  ctx.fillText(beacon.name, sx, sy + 52);
+  const labelX = Math.max(70, Math.min(sx, 1110));
+  ctx.fillText(beacon.name, labelX, sy + 52);
   ctx.font = '12px Trebuchet MS, sans-serif';
   ctx.fillStyle = 'rgba(242,232,213,0.75)';
-  ctx.fillText(beaconStatusText(state, beacon), sx, sy + 70);
+  ctx.fillText(beaconStatusText(state, beacon), labelX, sy + 70);
 }
 
 export function drawBeacons(ctx, state) {

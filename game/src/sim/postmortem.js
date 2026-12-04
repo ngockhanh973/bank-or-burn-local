@@ -32,9 +32,6 @@ export function debriefTotals(state) {
     { label: 'SOLS', value: Math.min(6, state.sol) },
     { label: 'SITES', value: state.stats.sitesFound + '/96' },
     { label: 'BEST CHAIN', value: 'x' + state.stats.bestChain },
-    { label: 'REFITS', value: state.refits.engine + state.refits.tank + state.refits.scanner + state.refits.hull + '/12' },
     { label: 'FEATS', value: state.featsDone + '/60' },
-    { label: 'OIL BOUGHT', value: state.stats.oilBought },
-    { label: 'CHARTS BURNED', value: state.stats.chartsBurned },
   ];
 }

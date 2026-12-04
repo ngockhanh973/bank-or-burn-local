@@ -4,7 +4,7 @@
 import { PALETTE } from '../core/config.js';
 
 export function drawDiscoveryLog(ctx, state, x, y, w) {
-  ctx.fillStyle = 'rgba(12,18,18,0.72)';
+  ctx.fillStyle = 'rgba(52,96,100,0.85)';
   roundRect(ctx, x, y, w, 190, 10);
   ctx.fill();
   ctx.fillStyle = PALETTE.gold;

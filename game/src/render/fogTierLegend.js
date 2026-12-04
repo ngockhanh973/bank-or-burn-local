@@ -5,7 +5,7 @@ import { PALETTE } from '../core/config.js';
 import { FOG_NAMES, FOG_MULT } from '../core/constants.js';
 
 export function drawFogTierLegend(ctx, x, y) {
-  ctx.fillStyle = 'rgba(12,18,18,0.72)';
+  ctx.fillStyle = 'rgba(52,96,100,0.85)';
   roundRect(ctx, x, y, 260, 150, 10);
   ctx.fill();
   ctx.fillStyle = PALETTE.gold;

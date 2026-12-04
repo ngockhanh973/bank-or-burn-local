@@ -29,9 +29,9 @@ export function bankDriftOffset(bank, time) {
 }
 
 export function fogBankColor(layer) {
-  return ['rgba(46,139,133,', 'rgba(21,94,90,', 'rgba(14,58,58,'][layer];
+  return ['rgba(110,200,190,', 'rgba(80,175,165,', 'rgba(60,150,145,'][layer];
 }
 
 export function fogBankAlpha(layer, tier) {
-  return 0.10 + layer * 0.05 + (tier - 1) * 0.03;
+  return 0.22 + layer * 0.06 + (tier - 1) * 0.03;
 }
