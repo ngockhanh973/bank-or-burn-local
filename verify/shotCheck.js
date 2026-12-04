@@ -7,7 +7,7 @@ import { execSync, spawn } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
 const PORT = process.env.SHOT_PORT || '8321';
-const CHROME = process.env.CHROME || '/home/hatch/.local/bin/google-chrome';
+const CHROME = '/home/hatch/.local/bin/google-chrome';
 
 function chromeDump(url) {
   const out = execSync(
