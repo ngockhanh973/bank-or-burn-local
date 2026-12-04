@@ -12,11 +12,11 @@ export function drawMapScreen(ctx, state) {
   drawTopBarCompact(ctx, state, 'STAR CHART — PICK A ROUTE');
   drawStarChart(ctx, state, { x: 24, y: 112, w: 640, h: 460 });
   drawRouteCards(ctx, state, 688, 112);
-  drawForecastPanel(ctx, state, 24, 584, 640, 56);
+  drawForecastPanel(ctx, state, 24, 584, 652, 56);
   drawLongDarkGauge(ctx, state, 24, 652, 640);
   drawMapDecisionButtons(ctx, state);
   ctx.fillStyle = PALETTE.gold;
-  ctx.font = 'bold 20px Trebuchet MS, sans-serif';
+  ctx.font = 'bold 22px Trebuchet MS, sans-serif';
   ctx.textAlign = 'left';
   ctx.fillText('24 SYSTEMS · 96 SITES · 6 BEACONS', 688, 692);
 }

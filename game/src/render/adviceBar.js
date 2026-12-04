@@ -7,16 +7,16 @@ import { adviceText } from '../sim/advice.js';
 export function drawAdviceBar(ctx, state) {
   const isFirstMove = !state.firstMoveDone;
   const text = isFirstMove ? 'PRESS W TO THRUST → FLY INTO THE GREEN GLINT' : adviceText(state);
-  ctx.font = 'bold 20px Trebuchet MS, sans-serif';
+  ctx.font = 'bold 24px Trebuchet MS, sans-serif';
   const w = ctx.measureText(text).width + 32;
   const x = (1280 - w) / 2;
-  const y = 556;
+  const y = 552;
   ctx.fillStyle = 'rgba(52,96,100,0.85)';
-  roundRect(ctx, x, y, w, 36, 9);
+  roundRect(ctx, x, y, w, 42, 9);
   ctx.fill();
   ctx.fillStyle = isFirstMove ? PALETTE.green : PALETTE.goldPale;
   ctx.textAlign = 'center';
-  ctx.fillText(text, 640, y + 25);
+  ctx.fillText(text, 640, y + 30);
   ctx.textAlign = 'left';
 }
 

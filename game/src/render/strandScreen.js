@@ -16,15 +16,15 @@ export function drawStrand(ctx, state) {
   const d = state.diagnostic;
   ctx.fillText(d ? d.headline : 'STRANDED — CHARTS LOST', 640, 120);
   ctx.fillStyle = PALETTE.cream;
-  ctx.font = 'bold 26px Trebuchet MS, sans-serif';
+  ctx.font = 'bold 28px Trebuchet MS, sans-serif';
   ctx.fillText('OIL 0/100 · HOLD 0/10 · BANKED ' + state.banked + '/1000 · ' + longDarkLabel(state), 640, 162);
   const whatParts = d ? d.what.split(' — ') : ['RAN DRY IN FOG TIER 4'];
   const lostBit = d ? d.load.split(' · ')[1] : '';
   const lines = d
     ? ['WHY YOU STRANDED', whatParts[0], (whatParts[1] || '') + ' · ' + lostBit + ' LOST', d.warned, 'LAST SAFE: BANK AT ' + (d.lastSafe.split('BANK AT ')[1] || 'BEACON'), d.fix]
     : ['WHY YOU STRANDED', 'RAN DRY IN FOG TIER 4', 'FIX: BANK AT CHAIN x5 WHEN OIL <20'];
-  const y0 = 228;
-  const h = 56 + lines.length * 40;
+  const y0 = 222;
+  const h = 60 + lines.length * 44;
   const pg = ctx.createLinearGradient(0, y0 - 20, 0, y0 - 20 + h);
   pg.addColorStop(0, 'rgba(250,242,220,0.97)');
   pg.addColorStop(0.5, 'rgba(242,232,213,0.96)');
@@ -34,8 +34,8 @@ export function drawStrand(ctx, state) {
   ctx.fill();
   lines.forEach((line, i) => {
     ctx.fillStyle = i === 0 ? '#B23A17' : i === lines.length - 1 ? '#3E9B4F' : '#1E2A28';
-    ctx.font = (i === 0 || i === lines.length - 1 ? 'bold ' : '') + (i === 0 ? 27 : 27) + 'px Trebuchet MS, sans-serif';
-    ctx.fillText(line, 640, y0 + 22 + i * 40);
+    ctx.font = (i === 0 || i === lines.length - 1 ? 'bold ' : '') + (i === 0 ? 30 : 30) + 'px Trebuchet MS, sans-serif';
+    ctx.fillText(line, 640, y0 + 24 + i * 44);
   });
   ctx.fillStyle = PALETTE.cream;
   ctx.font = '20px Trebuchet MS, sans-serif';

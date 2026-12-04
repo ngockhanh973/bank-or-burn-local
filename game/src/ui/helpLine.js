@@ -16,7 +16,7 @@ export function helpLineFor(state) {
 
 export function drawHelpLine(ctx, state) {
   ctx.fillStyle = 'rgba(242,232,213,0.85)';
-  ctx.font = '16px Trebuchet MS, sans-serif';
+  ctx.font = '20px Trebuchet MS, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(helpLineFor(state), 640, 712);
   ctx.textAlign = 'left';

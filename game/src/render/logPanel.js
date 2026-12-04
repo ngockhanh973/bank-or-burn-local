@@ -7,20 +7,20 @@ export function drawLogPanel(ctx, state) {
   const lines = state.log.slice(0, 3);
   if (lines.length === 0) return;
   const x = 24;
-  const y = 440;
-  const w = 470;
-  const h = 26 + lines.length * 26;
+  const y = 436;
+  const w = 550;
+  const h = 30 + lines.length * 28;
   ctx.fillStyle = 'rgba(52,96,100,0.8)';
   roundRect(ctx, x, y, w, h, 10);
   ctx.fill();
   ctx.fillStyle = PALETTE.gold;
-  ctx.font = 'bold 15px Trebuchet MS, sans-serif';
+  ctx.font = 'bold 18px Trebuchet MS, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('DISCOVERY LOG', x + 14, y + 22);
+  ctx.fillText('DISCOVERY LOG', x + 14, y + 24);
   ctx.fillStyle = PALETTE.cream;
-  ctx.font = '16px Trebuchet MS, sans-serif';
+  ctx.font = '19px Trebuchet MS, sans-serif';
   lines.forEach((l, i) => {
-    ctx.fillText('· ' + l.text, x + 14, y + 48 + i * 26);
+    ctx.fillText('· ' + l.text, x + 14, y + 52 + i * 28);
   });
 }
 

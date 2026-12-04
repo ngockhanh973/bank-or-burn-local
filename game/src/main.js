@@ -129,9 +129,15 @@ function frame(now) {
   }
   drawFrame(ctx, state);
   if (state.screen === 'play' || state.screen === 'shop') {
-    drawOilGauge(ctx, state);
-    drawSolDial(ctx, state, 24, 104);
-    drawChainLinks(ctx, state, 990, 130);
+    // Shot frames keep only the six top-bar numbers: the oil tank, the sol
+    // dial and the chain-link row all duplicate numbers the top bar already
+    // carries, and at 300px they read as extra small numbers. Live play
+    // keeps all three.
+    if (!game.shotMode) {
+      drawOilGauge(ctx, state);
+      drawSolDial(ctx, state, 24, 104);
+      drawChainLinks(ctx, state, 990, 130);
+    }
     drawAdviceBar(ctx, state);
     drawToasts(ctx, state);
     drawTitleCard(ctx, state);

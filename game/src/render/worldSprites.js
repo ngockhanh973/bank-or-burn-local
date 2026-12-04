@@ -6,7 +6,7 @@ import { drawWorldBody } from './planetLimb.js';
 import { lookFor, craterCountFor } from '../data/worldLooks.js';
 import { PALETTE } from '../core/config.js';
 
-export function drawWorld(ctx, state, system) {
+export function drawWorld(ctx, state, system, showLabels) {
   const sx = system.x - state.camera.x;
   const sy = system.y - state.camera.y;
   const r = system.radius;
@@ -19,6 +19,7 @@ export function drawWorld(ctx, state, system) {
   if (system.look === 'ice') drawCrystals(ctx, sx, sy, r, system.id);
   if (system.look === 'dead') drawCraters(ctx, sx, sy, r, system.id);
   if (system.look === 'storm') drawStormEye(ctx, sx, sy, r, state.time);
+  if (showLabels === false) return;
   if (system.visited || system.foundCount > 0) {
     ctx.fillStyle = PALETTE.gold;
     ctx.font = 'bold 15px Trebuchet MS, sans-serif';
@@ -30,6 +31,7 @@ export function drawWorld(ctx, state, system) {
     ctx.textAlign = 'center';
     ctx.fillText(system.name, sx, sy - r - 14);
   }
+  if (state.shotNumber) return;
   ctx.font = '12px Trebuchet MS, sans-serif';
   ctx.fillStyle = 'rgba(242,232,213,0.6)';
   ctx.fillText('FOG T' + system.tier + ' · ' + system.foundCount + '/4 FOUND', sx, sy - r + 2);

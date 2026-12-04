@@ -30,7 +30,7 @@ export function drawStarChart(ctx, state, rect) {
     ctx.stroke();
     dotBoxes.push({ x0: px - 13, y0: py - 13, x1: px + 13, y1: py + 13 });
     if (s.foundCount > 0 && !beaconSystemIds.has(s.id)) {
-      labelJobs.push({ text: s.name, px, py, color: PALETTE.gold, font: 'bold 11px Trebuchet MS, sans-serif' });
+      labelJobs.push({ text: s.name, px, py, color: PALETTE.gold, font: 'bold 13px Trebuchet MS, sans-serif' });
     }
   }
   for (const b of state.beacons) {
@@ -42,7 +42,7 @@ export function drawStarChart(ctx, state, rect) {
     ctx.fill();
     dotBoxes.push({ x0: px - 9, y0: py - 9, x1: px + 9, y1: py + 9 });
     const isDest = state.routes.length > 0 && state.routes[0].destName === b.name;
-    if (!isDest) labelJobs.push({ text: b.name, px, py, color: PALETTE.cream, font: 'bold 12px Trebuchet MS, sans-serif' });
+    if (!isDest) labelJobs.push({ text: b.name, px, py, color: PALETTE.cream, font: 'bold 14px Trebuchet MS, sans-serif' });
   }
   const shipX = sx(state.ship.x);
   const shipY = sy(state.ship.y);
@@ -64,7 +64,7 @@ export function drawStarChart(ctx, state, rect) {
   ctx.arc(shipX, shipY, 19, 0, Math.PI * 2);
   ctx.stroke();
   ctx.fillStyle = PALETTE.gold;
-  ctx.font = 'bold 14px Trebuchet MS, sans-serif';
+  ctx.font = 'bold 16px Trebuchet MS, sans-serif';
   if (shipX > rect.x + rect.w - 190) {
     ctx.textAlign = 'right';
     ctx.fillText('PALE LANTERN — YOU', shipX - 24, shipY + 5);
@@ -163,20 +163,20 @@ function drawRouteLines(ctx, state, sx, sy, rect, labelBoxes) {
   ctx.arc(x2, y2, 13, 0, Math.PI * 2);
   ctx.stroke();
   const destLabel = 'TO ' + dest.name;
-  ctx.font = 'bold 14px Trebuchet MS, sans-serif';
+  ctx.font = 'bold 16px Trebuchet MS, sans-serif';
   const dw = ctx.measureText(destLabel).width + 16;
   let dx0 = Math.min(Math.max(x2 - dw / 2, rect.x + 4), rect.x + rect.w - dw - 4);
   const dy0 = Math.max(y2 - 40, rect.y + 4);
   ctx.fillStyle = 'rgba(52,96,100,0.9)';
-  ctx.fillRect(dx0, dy0, dw, 22);
+  ctx.fillRect(dx0, dy0, dw, 24);
   ctx.strokeStyle = PALETTE.gold;
   ctx.lineWidth = 1.5;
-  ctx.strokeRect(dx0, dy0, dw, 22);
+  ctx.strokeRect(dx0, dy0, dw, 24);
   ctx.fillStyle = PALETTE.gold;
   ctx.textAlign = 'center';
-  ctx.fillText(destLabel, dx0 + dw / 2, dy0 + 15);
+  ctx.fillText(destLabel, dx0 + dw / 2, dy0 + 17);
   ctx.textAlign = 'left';
-  labelBoxes.push({ x0: dx0, y0: dy0, x1: dx0 + dw, y1: dy0 + 22 });
+  labelBoxes.push({ x0: dx0, y0: dy0, x1: dx0 + dw, y1: dy0 + 24 });
 }
 
 function fogTierColor(tier) {

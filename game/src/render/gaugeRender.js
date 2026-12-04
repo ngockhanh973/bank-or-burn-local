@@ -21,12 +21,12 @@ export function drawLongDarkGauge(ctx, state, x, y, w) {
   roundRect(ctx, x + 2, y + 2, bw, 22, 6);
   ctx.fill();
   ctx.fillStyle = PALETTE.cream;
-  ctx.font = 'bold 15px Trebuchet MS, sans-serif';
+  ctx.font = 'bold 18px Trebuchet MS, sans-serif';
   ctx.textAlign = 'left';
   ctx.strokeStyle = 'rgba(20,24,24,0.85)';
   ctx.lineWidth = 4;
-  ctx.strokeText('LONG DARK ' + fmtLeft(left) + ' · SOL ' + Math.min(6, state.sol) + '/6', x + 8, y + 18);
-  ctx.fillText('LONG DARK ' + fmtLeft(left) + ' · SOL ' + Math.min(6, state.sol) + '/6', x + 8, y + 18);
+  ctx.strokeText('LONG DARK ' + fmtLeft(left) + ' · SOL ' + Math.min(6, state.sol) + '/6', x + 8, y + 19);
+  ctx.fillText('LONG DARK ' + fmtLeft(left) + ' · SOL ' + Math.min(6, state.sol) + '/6', x + 8, y + 19);
   ctx.textAlign = 'left';
 }
 

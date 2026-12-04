@@ -17,16 +17,18 @@ export function stageShot1(state) {
   state.fogFrontAU = 2.1;
   state.fogTierAtShip = 2;
   const giant = ringedSystem(state);
-  setShipPose(state, giant.x, giant.y + 520, -0.5);
+  setShipPose(state, giant.x, giant.y + 520, 0.19);
   state.camera.y -= 80;
   state.ship.thrust = true;
   const glint = nearestUnfoundSite(state, state.ship.x, state.ship.y, 6000);
   if (glint) {
-    const d = Math.sqrt((glint.x - state.ship.x) ** 2 + (glint.y - state.ship.y) ** 2);
-    if (d > 520) {
-      glint.x = Math.round(state.ship.x + 280);
-      glint.y = Math.round(state.ship.y - 80);
-    }
+    // Park the next find down-right of the ship, in open water below the
+    // banner: the plotted route then runs visibly from the nose to the
+    // glint instead of disappearing behind the banner and the giant limb.
+    // Unconditional — the nearest site usually sits <520u away, up behind
+    // the banner, which is exactly the hidden-route trap.
+    glint.x = Math.round(state.ship.x + 280);
+    glint.y = Math.round(state.ship.y + 55);
     state.scanGlints = [glint.id];
   }
   state.scanPulse = 0.6;

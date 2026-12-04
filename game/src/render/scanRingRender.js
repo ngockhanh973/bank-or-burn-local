@@ -23,7 +23,7 @@ export function drawScanRing(ctx, state) {
   ctx.stroke();
 }
 
-export function drawScanBearing(ctx, state) {
+export function drawScanBearing(ctx, state, showLabels) {
   const bearing = scanBearingLine(state);
   if (!bearing) return;
   const sx = state.ship.x - state.camera.x;
@@ -38,6 +38,9 @@ export function drawScanBearing(ctx, state) {
   ctx.lineTo(tx, ty);
   ctx.stroke();
   ctx.setLineDash([]);
+  // Shot frames draw the gold plotted route instead (routeLine.js); the
+  // tiny green label is unreadable at 300px and only adds clutter there.
+  if (showLabels === false || state.shotNumber) return;
   ctx.fillStyle = PALETTE.green;
   ctx.font = 'bold 13px Trebuchet MS, sans-serif';
   ctx.textAlign = 'left';

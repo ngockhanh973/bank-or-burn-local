@@ -24,28 +24,28 @@ export function drawDebrief(ctx, state) {
   ctx.font = 'bold 58px Trebuchet MS, sans-serif';
   ctx.fillText(state.won ? 'CHARTMASTER — 1,000 CHARTS BANKED' : 'RUN COMPLETE — ' + state.banked + '/1000 · RANK ' + rank.grade, 640, 100);
   ctx.fillStyle = PALETTE.cream;
-  ctx.font = 'bold 24px Trebuchet MS, sans-serif';
-  ctx.fillText(rank.title + ' · ' + rank.line, 640, 138);
-  drawLongDarkGauge(ctx, state, 390, 156, 500);
+  ctx.font = 'bold 28px Trebuchet MS, sans-serif';
+  ctx.fillText(rank.title + ' · ' + rank.line, 640, 140);
+  drawLongDarkGauge(ctx, state, 390, 158, 500);
   const totals = debriefTotals(state);
   totals.forEach((t, i) => {
     const col = i % 2;
     const row = Math.floor(i / 2);
     const cx = 200 + col * 280;
-    const cy = 222 + row * 64;
+    const cy = 220 + row * 68;
     ctx.fillStyle = PALETTE.gold;
-    ctx.font = 'bold 34px Trebuchet MS, sans-serif';
+    ctx.font = 'bold 38px Trebuchet MS, sans-serif';
     ctx.fillText(String(t.value), cx, cy);
     ctx.fillStyle = PALETTE.creamDim;
-    ctx.font = 'bold 17px Trebuchet MS, sans-serif';
-    ctx.fillText(t.label, cx, cy + 26);
+    ctx.font = 'bold 20px Trebuchet MS, sans-serif';
+    ctx.fillText(t.label, cx, cy + 28);
   });
   drawShipHero(ctx, 950, 252, 2.0);
   drawSolTimeline(ctx, state, 350);
-  drawPostmortem(ctx, state, 452);
+  drawPostmortem(ctx, state, 442);
   drawGuide(ctx, 622);
   ctx.fillStyle = PALETTE.cream;
-  ctx.font = '20px Trebuchet MS, sans-serif';
+  ctx.font = '22px Trebuchet MS, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('PRESS R — NEW RUN · THE SHOAL REMEMBERS WHO BANKED', 640, 692);
   ctx.textAlign = 'left';
@@ -53,7 +53,7 @@ export function drawDebrief(ctx, state) {
 
 function drawSolTimeline(ctx, state, y) {
   ctx.fillStyle = PALETTE.gold;
-  ctx.font = 'bold 24px Trebuchet MS, sans-serif';
+  ctx.font = 'bold 26px Trebuchet MS, sans-serif';
   ctx.textAlign = 'left';
   ctx.fillText('THE VOYAGE — SOL 1 → 6', 60, y);
   const hist = state.solHistory;
@@ -65,11 +65,11 @@ function drawSolTimeline(ctx, state, y) {
     ctx.arc(x + 10, y + 28, 11, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = PALETTE.cream;
-    ctx.font = 'bold 18px Trebuchet MS, sans-serif';
-    ctx.fillText('SOL ' + (i + 1), x, y + 60);
-    ctx.font = 'bold 17px Trebuchet MS, sans-serif';
+    ctx.font = 'bold 22px Trebuchet MS, sans-serif';
+    ctx.fillText('SOL ' + (i + 1), x, y + 62);
+    ctx.font = 'bold 20px Trebuchet MS, sans-serif';
     ctx.fillStyle = PALETTE.creamDim;
-    ctx.fillText(h ? h.banked + ' BANKED' : '—', x, y + 82);
+    ctx.fillText(h ? h.banked + ' BANKED' : '—', x, y + 86);
     if (i < 5) {
       ctx.strokeStyle = 'rgba(245,185,66,0.75)';
       ctx.lineWidth = 4;
@@ -84,10 +84,10 @@ function drawSolTimeline(ctx, state, y) {
 
 function drawPostmortem(ctx, state, y) {
   ctx.fillStyle = 'rgba(242,232,213,0.95)';
-  roundRect(ctx, 60, y, 1160, 148, 12);
+  roundRect(ctx, 60, y, 1160, 172, 12);
   ctx.fill();
   ctx.fillStyle = '#B23A17';
-  ctx.font = 'bold 24px Trebuchet MS, sans-serif';
+  ctx.font = 'bold 26px Trebuchet MS, sans-serif';
   ctx.textAlign = 'left';
   ctx.fillText('POSTMORTEM', 80, y + 34);
   const pm = state.postmortem;
@@ -97,10 +97,10 @@ function drawPostmortem(ctx, state, y) {
     'FORECAST WARNED 2 SOLS AHEAD · LAST SAFE: BANK FIRST',
   ];
   ctx.fillStyle = '#1E2A28';
-  ctx.font = 'bold 26px Trebuchet MS, sans-serif';
-  lines.forEach((line, i) => ctx.fillText(line, 80, y + 70 + i * 34));
+  ctx.font = 'bold 30px Trebuchet MS, sans-serif';
+  lines.forEach((line, i) => ctx.fillText(line, 80, y + 74 + i * 38));
   ctx.fillStyle = '#3E9B4F';
-  ctx.fillText(pm ? pm.nextRun : 'NEXT RUN: BANK AT x5 WHEN OIL <20', 80, y + 134);
+  ctx.fillText(pm ? pm.nextRun : 'NEXT RUN: BANK AT x5 WHEN OIL <20', 80, y + 150);
 }
 
 function drawGuide(ctx, y) {
@@ -109,7 +109,7 @@ function drawGuide(ctx, y) {
   steps.forEach((s, i) => {
     const x = 240 + i * 400;
     ctx.fillStyle = PALETTE.gold;
-    ctx.font = 'bold 22px Trebuchet MS, sans-serif';
+    ctx.font = 'bold 26px Trebuchet MS, sans-serif';
     ctx.fillText(s, x, y + 30);
     if (i < 2) {
       ctx.fillStyle = PALETTE.coral;

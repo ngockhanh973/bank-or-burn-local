@@ -77,8 +77,8 @@ export function drawFogWall(ctx, state) {
     ctx.textAlign = 'left';
     ctx.fillText('FOG FRONT ' + state.fogFrontAU.toFixed(1) + ' AU', labelX + 14, 178);
     ctx.fillStyle = PALETTE.cream;
-    ctx.font = 'bold 15px Trebuchet MS, sans-serif';
-    ctx.fillText('CLOSING — 1 TIER / SOL', labelX + 14, 198);
+    ctx.font = 'bold 18px Trebuchet MS, sans-serif';
+    ctx.fillText('CLOSING — 1 TIER / SOL', labelX + 14, 201);
   }
 }
 

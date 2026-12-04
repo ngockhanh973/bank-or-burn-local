@@ -10,17 +10,17 @@ export function drawForecastPanel(ctx, state, x, y, w, h) {
   roundRect(ctx, x, y, w, h, 10);
   ctx.fill();
   ctx.fillStyle = PALETTE.gold;
-  ctx.font = 'bold 17px Trebuchet MS, sans-serif';
+  ctx.font = 'bold 20px Trebuchet MS, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('FORECAST', x + 14, y + 24);
+  ctx.fillText('FORECAST', x + 14, y + 25);
   ctx.fillStyle = PALETTE.cream;
-  ctx.font = '17px Trebuchet MS, sans-serif';
+  ctx.font = '20px Trebuchet MS, sans-serif';
   const lines = forecastLines(state);
   const first = lines[0] ? lines[0].text : '';
   const second = lines[1] ? lines[1].text : '';
-  ctx.fillText(first, x + 120, y + 24);
+  ctx.fillText(first, x + 124, y + 25);
   ctx.fillStyle = PALETTE.coral;
-  ctx.fillText(second, x + 120, y + 46);
+  ctx.fillText(second, x + 124, y + 47);
 }
 
 function roundRect(ctx, x, y, w, h, r) {

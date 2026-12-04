@@ -27,13 +27,18 @@ export function drawTopBar(ctx, state) {
     '  ·  SOL ' + Math.min(6, state.sol) + '/6  ·  ' + longDarkLabel(state),
     24, 74,
   );
-  ctx.fillStyle = PALETTE.coral;
-  ctx.font = 'bold 20px Trebuchet MS, sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillText('FEATS ' + state.featsDone + '/60', 1256, 38);
-  ctx.fillStyle = PALETTE.cream;
-  ctx.font = '16px Trebuchet MS, sans-serif';
-  ctx.fillText('FOG T' + state.fogTierAtShip, 1256, 74);
+  // Shot frames keep only the six numbers the design allows (chain, hold,
+  // worth, banked, oil, sol, clock): FEATS and the fog-tier tag are live-HUD
+  // extras that read as clutter at 300px.
+  if (!state.shotNumber) {
+    ctx.fillStyle = PALETTE.coral;
+    ctx.font = 'bold 20px Trebuchet MS, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('FEATS ' + state.featsDone + '/60', 1256, 38);
+    ctx.fillStyle = PALETTE.cream;
+    ctx.font = '16px Trebuchet MS, sans-serif';
+    ctx.fillText('FOG T' + state.fogTierAtShip, 1256, 74);
+  }
   ctx.textAlign = 'left';
 }
 
@@ -44,13 +49,13 @@ export function drawBottomPanels(ctx, state) {
   ctx.fillStyle = bg;
   ctx.fillRect(0, 602, 1280, 118);
   ctx.fillStyle = PALETTE.gold;
-  ctx.font = 'bold 26px Trebuchet MS, sans-serif';
+  ctx.font = 'bold 30px Trebuchet MS, sans-serif';
   ctx.textAlign = 'left';
   const next = nextFindText(state);
   ctx.fillText(next, 24, 640);
   const callout = state.shotNumber ? calloutForShot(state.shotNumber) : liveCallout(state);
   ctx.fillStyle = PALETTE.cream;
-  ctx.font = 'italic 16px Trebuchet MS, sans-serif';
+  ctx.font = 'italic 19px Trebuchet MS, sans-serif';
   ctx.textAlign = 'right';
   ctx.fillText(callout.slice(0, 68), 1256, 672);
   ctx.textAlign = 'left';

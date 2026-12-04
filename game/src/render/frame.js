@@ -17,6 +17,7 @@ import { drawShip } from './shipRender.js';
 import { drawChainTrail, drawChainBadge } from './chainRender.js';
 import { drawPlume, drawSpeedLines } from './plumeRender.js';
 import { drawScanRing, drawScanBearing } from './scanRingRender.js';
+import { drawRouteLine } from './routeLine.js';
 import { drawHud } from './hud.js';
 import { drawDecisionBanner } from './banner.js';
 import { drawLogPanel } from './logPanel.js';
@@ -52,7 +53,7 @@ export function drawFrame(ctx, state) {
     return;
   }
   if (state.screen === 'debrief') {
-    drawWorldScene(ctx, state);
+    drawWorldScene(ctx, state, { labels: false });
     drawDebrief(ctx, state);
     drawVignette(ctx);
     return;
@@ -66,20 +67,22 @@ export function drawFrame(ctx, state) {
   drawVignette(ctx);
 }
 
-export function drawWorldScene(ctx, state) {
+export function drawWorldScene(ctx, state, opts) {
+  const showLabels = !opts || opts.labels !== false;
   drawLanternStar(ctx, state);
   drawGasGiant(ctx, state);
-  for (const s of state.systems) drawWorld(ctx, state, s);
+  for (const s of state.systems) drawWorld(ctx, state, s, showLabels);
   drawFogBanks(ctx, state);
-  drawBeacons(ctx, state);
+  drawBeacons(ctx, state, showLabels);
   drawGlints(ctx, state);
   drawScanRing(ctx, state);
-  drawScanBearing(ctx, state);
+  drawScanBearing(ctx, state, showLabels);
+  drawRouteLine(ctx, state);
   drawFogWall(ctx, state);
   drawPlume(ctx, state);
   drawChainTrail(ctx, state);
-  drawShip(ctx, state);
-  drawChainBadge(ctx, state);
+  drawShip(ctx, state, showLabels);
+  if (showLabels) drawChainBadge(ctx, state);
   drawSpeedLines(ctx, state);
   drawParticles(ctx, state);
   drawFogVeil(ctx, state);

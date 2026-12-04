@@ -6,7 +6,7 @@ import { PALETTE } from '../core/config.js';
 import { drawBeaconGlow } from '../entities/lantern.js';
 import { beaconStatusText, beaconStatusColor, beaconBeamAngle } from '../entities/beaconEnt.js';
 
-export function drawBeacon(ctx, state, beacon) {
+export function drawBeacon(ctx, state, beacon, showLabels) {
   const sx = beacon.x - state.camera.x;
   const sy = beacon.y - state.camera.y;
   if (sx < -260 || sx > 1540 || sy < -260 || sy > 980) return;
@@ -48,16 +48,18 @@ export function drawBeacon(ctx, state, beacon) {
     ctx.lineTo(sx - 14, sy - 12);
     ctx.stroke();
   }
+  if (showLabels === false) return;
   ctx.font = 'bold 16px Trebuchet MS, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillStyle = beaconStatusColor(state, beacon);
   const labelX = Math.max(70, Math.min(sx, 1110));
   ctx.fillText(beacon.name, labelX, sy + 52);
+  if (state.shotNumber) return;
   ctx.font = '12px Trebuchet MS, sans-serif';
   ctx.fillStyle = 'rgba(242,232,213,0.75)';
   ctx.fillText(beaconStatusText(state, beacon), labelX, sy + 70);
 }
 
-export function drawBeacons(ctx, state) {
-  for (const b of state.beacons) drawBeacon(ctx, state, b);
+export function drawBeacons(ctx, state, showLabels) {
+  for (const b of state.beacons) drawBeacon(ctx, state, b, showLabels);
 }

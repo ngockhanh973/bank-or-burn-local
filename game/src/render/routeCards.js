@@ -23,19 +23,19 @@ export function drawRouteCards(ctx, state, x, y) {
     roundRect(ctx, x, cy, w, h, 12);
     ctx.stroke();
     ctx.fillStyle = '#1E2A28';
-    ctx.font = 'bold 26px Trebuchet MS, sans-serif';
+    ctx.font = 'bold 28px Trebuchet MS, sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText('ROUTE ' + r.id + ' — ' + r.name, x + 18, cy + 36);
+    ctx.fillText('ROUTE ' + r.id + ' — ' + r.name, x + 18, cy + 38);
     ctx.fillStyle = colors[i] === '#E4572E' ? '#B23A17' : '#33403C';
-    ctx.font = 'bold 20px Trebuchet MS, sans-serif';
-    ctx.fillText(r.risk + ' · FOG T' + r.fogTier, x + 18, cy + 64);
+    ctx.font = 'bold 22px Trebuchet MS, sans-serif';
+    ctx.fillText(r.risk + ' · FOG T' + r.fogTier, x + 18, cy + 66);
     ctx.fillStyle = '#1E2A28';
     ctx.font = '20px Trebuchet MS, sans-serif';
     ctx.fillText(routeSummary(r), x + 18, cy + 96);
     ctx.fillStyle = colors[i];
-    ctx.font = 'bold 22px Trebuchet MS, sans-serif';
+    ctx.font = 'bold 24px Trebuchet MS, sans-serif';
     ctx.textAlign = 'right';
-    ctx.fillText('NEXT ~+' + r.nextFind, x + w - 18, cy + 36);
+    ctx.fillText('NEXT ~+' + r.nextFind, x + w - 18, cy + 38);
     ctx.textAlign = 'left';
   });
 }
