@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BANK OR BURN — burn charts to fly, chain finds x8, bank 1,000 or lose it all</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0E3A3A; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+  #wrap { width: 1280px; max-width: 100vw; }
+  canvas { display: block; width: 100%; height: auto; background: #14284F; }
+  #metrics { display: none; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720" tabindex="0"></canvas>
+  <pre id="metrics"></pre>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

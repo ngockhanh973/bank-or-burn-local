@@ -1,0 +1,94 @@
+[
+  {
+    "shot": 1,
+    "metrics": {
+      "shot": 1,
+      "meanBrightness": 66.5,
+      "deepShadowPct": 23.17,
+      "topColorPct": 12,
+      "banked": 225,
+      "chain": 6,
+      "holdWorth": 258,
+      "oil": 66,
+      "sol": 3,
+      "screen": "play"
+    },
+    "headlinePxAt300": 13.1,
+    "checks": {
+      "meanBrightness": false,
+      "deepShadow": false,
+      "flatColour": true,
+      "headline": true
+    },
+    "pass": false
+  },
+  {
+    "shot": 2,
+    "metrics": {
+      "shot": 2,
+      "meanBrightness": 91,
+      "deepShadowPct": 20.51,
+      "topColorPct": 19.75,
+      "banked": 225,
+      "chain": 6,
+      "holdWorth": 258,
+      "oil": 66,
+      "sol": 3,
+      "screen": "map"
+    },
+    "headlinePxAt300": 13.1,
+    "checks": {
+      "meanBrightness": false,
+      "deepShadow": false,
+      "flatColour": false,
+      "headline": true
+    },
+    "pass": false
+  },
+  {
+    "shot": 3,
+    "metrics": {
+      "shot": 3,
+      "meanBrightness": 95.5,
+      "deepShadowPct": 7.16,
+      "topColorPct": 18.96,
+      "banked": 225,
+      "chain": 1,
+      "holdWorth": 0,
+      "oil": 0,
+      "sol": 6,
+      "screen": "strand"
+    },
+    "headlinePxAt300": 13.1,
+    "checks": {
+      "meanBrightness": false,
+      "deepShadow": true,
+      "flatColour": false,
+      "headline": true
+    },
+    "pass": false
+  },
+  {
+    "shot": 4,
+    "metrics": {
+      "shot": 4,
+      "meanBrightness": 76.6,
+      "deepShadowPct": 33.98,
+      "topColorPct": 32.75,
+      "banked": 1000,
+      "chain": 1,
+      "holdWorth": 0,
+      "oil": 40,
+      "sol": 6,
+      "screen": "debrief"
+    },
+    "headlinePxAt300": 13.6,
+    "checks": {
+      "meanBrightness": false,
+      "deepShadow": false,
+      "flatColour": false,
+      "headline": true
+    },
+    "pass": false
+  }
+]
